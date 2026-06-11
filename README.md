@@ -10,11 +10,13 @@ Rozwiązanie wczytuje dokumenty PDF (w tym zeskanowane — przez OCR), dzieli je
 
 ### Wyniki ewaluacji
 
-| Metryka | Wartość |
-|---|---|
-| Liczba pytań testowych | 119 |
-| Pytania poprawne | 104 |
-| **Accuracy** | **87,4%** |
+| Metryka                | Wartość   |
+| ---------------------- | --------- |
+| Liczba pytań testowych | 119       |
+| Pytania poprawne       | 104       |
+| **Accuracy**           | **87,4%** |
+
+<img src="./wyniki_rag.svg">
 
 ---
 
@@ -44,24 +46,24 @@ Dokumenty PDF
 
 ### Komponenty
 
-| Komponent | Technologia |
-|---|---|
-| Model językowy | `Qwen/Qwen3-8B` (kwantyzacja 4-bit NF4) |
-| Embeddingi | `BAAI/bge-m3` (wielojęzyczne, 1024 dim) |
-| Wyszukiwanie leksykalne | BM25 (`rank-bm25`) |
-| Ekstrakcja tekstu | PyMuPDF + Tesseract OCR (pol) |
-| Weryfikacja wierności | NLI: `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7` |
+| Komponent               | Technologia                                                      |
+| ----------------------- | ---------------------------------------------------------------- |
+| Model językowy          | `Qwen/Qwen3-8B` (kwantyzacja 4-bit NF4)                          |
+| Embeddingi              | `BAAI/bge-m3` (wielojęzyczne, 1024 dim)                          |
+| Wyszukiwanie leksykalne | BM25 (`rank-bm25`)                                               |
+| Ekstrakcja tekstu       | PyMuPDF + Tesseract OCR (pol)                                    |
+| Weryfikacja wierności   | NLI: `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7` |
 
 ---
 
 ## Dokumenty w bazie wiedzy
 
-| Plik | Zawartość | Fragmentów |
-|---|---|---|
-| `D19990549Lj.pdf` | Ustawa o broni i amunicji (1999) | 138 |
-| `D20000234L.pdf` | Rozporządzenie — strzelnice | 9 |
-| `D20000390.pdf` | Rozporządzenie — przechowywanie (skan OCR) | 3 |
-| `D20230364.pdf` | Rozporządzenie — przechowywanie, noszenie, ewidencja | 23 |
+| Plik              | Zawartość                                            | Fragmentów |
+| ----------------- | ---------------------------------------------------- | ---------- |
+| `D19990549Lj.pdf` | Ustawa o broni i amunicji (1999)                     | 138        |
+| `D20000234L.pdf`  | Rozporządzenie — strzelnice                          | 9          |
+| `D20000390.pdf`   | Rozporządzenie — przechowywanie (skan OCR)           | 3          |
+| `D20230364.pdf`   | Rozporządzenie — przechowywanie, noszenie, ewidencja | 23         |
 
 Łącznie: **173 fragmenty** w indeksie.
 
@@ -93,7 +95,7 @@ Podstawa prawna: art. 5 pkt 2 i 3 ustawy z dnia 19 maja 1999 r. o broni palnej i
 
 System prompt wymusza oparcie odpowiedzi **wyłącznie na dostarczonym kontekście**:
 
-> *„Jesteś asystentem prawnym. Odpowiadasz WYŁĄCZNIE na podstawie dostarczonego kontekstu z ustawy i rozporządzeń. Jeśli w kontekście nie ma odpowiedzi, napisz: 'Brak podstawy w dostarczonych przepisach.'. Zawsze wskazuj podstawę prawną (numer artykułu lub paragrafu). Nie zmyślaj przepisów."*
+> _„Jesteś asystentem prawnym. Odpowiadasz WYŁĄCZNIE na podstawie dostarczonego kontekstu z ustawy i rozporządzeń. Jeśli w kontekście nie ma odpowiedzi, napisz: 'Brak podstawy w dostarczonych przepisach.'. Zawsze wskazuj podstawę prawną (numer artykułu lub paragrafu). Nie zmyślaj przepisów."_
 
 ---
 
@@ -157,15 +159,15 @@ Wiersze z tym samym `pytanie` są grupowane w warianty A/B/C/… Poprawny warian
 
 ## Parametry kluczowe
 
-| Parametr | Wartość | Opis |
-|---|---|---|
-| `MAX_CHARS` | 1200 | Maksymalna długość fragmentu (znaków) |
-| `OVERLAP` | 150 | Zakładka przy cięciu długich jednostek |
-| `top_k` | 4 | Liczba fragmentów przekazywanych do modelu |
-| `alpha` | 0.5 | Waga embeddingów w wyniku hybrydowym (1−α = BM25) |
-| `temperature` | 0.2 | Kreatywność modelu (niska = przewidywalne odpowiedzi) |
-| `max_new_tokens` | 384 / 160 | Limit długości odpowiedzi (otwarty / ABCD) |
-| `load_in_4bit` | True | Kwantyzacja 4-bit (~4× mniej VRAM) |
+| Parametr         | Wartość   | Opis                                                  |
+| ---------------- | --------- | ----------------------------------------------------- |
+| `MAX_CHARS`      | 1200      | Maksymalna długość fragmentu (znaków)                 |
+| `OVERLAP`        | 150       | Zakładka przy cięciu długich jednostek                |
+| `top_k`          | 4         | Liczba fragmentów przekazywanych do modelu            |
+| `alpha`          | 0.5       | Waga embeddingów w wyniku hybrydowym (1−α = BM25)     |
+| `temperature`    | 0.2       | Kreatywność modelu (niska = przewidywalne odpowiedzi) |
+| `max_new_tokens` | 384 / 160 | Limit długości odpowiedzi (otwarty / ABCD)            |
+| `load_in_4bit`   | True      | Kwantyzacja 4-bit (~4× mniej VRAM)                    |
 
 ---
 
